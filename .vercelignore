@@ -1,0 +1,12 @@
+.venv/
+.pytest_cache/
+.github/
+src/
+tests/
+pyproject.toml
+uv.lock
+examples/generate_examples.py
+AGENTS.md
+SKILL.md
+README.md
+LICENSE
