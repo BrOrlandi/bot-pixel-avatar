@@ -1,7 +1,8 @@
 # bot-pixel-avatar
 
-A standalone CLI tool and AI-agent skill that generates **consistent, transparent pixel art avatars** for any bot, AI agent, or project — all drawn in one cohesive game-sprite style.
+A standalone CLI tool, AI-agent skill, and **100% client-side online generator (with WebMCP)** that creates **consistent, transparent pixel art avatars** for any bot, AI agent, or project — all drawn in one cohesive game-sprite style.
 
+- **Try it online (no install):** [Landing Page](https://brorlandi.github.io/bot-pixel-avatar/) &bull; [Online Generator (Try Now)](https://brorlandi.github.io/bot-pixel-avatar/try.html) — runs 100% in your browser with your own Gemini (Nano Banana) or OpenAI API key, and exposes **WebMCP** tools (`generate_bot_avatar`, `get_avatar_generator_info`) via `document.modelContext`.
 - **Works with any tool or AI agent:** point Claude Code, Codex, Cursor, Antigravity, or any CLI/script at this repo — it includes [`AGENTS.md`](AGENTS.md) and [`SKILL.md`](SKILL.md) so agents know how to ask whether you want a **robot** or **icon** avatar and generate it for you.
 - **Bring your own subscription or API key:**
   - **ChatGPT subscription (no API key):** sign in once with `bot-pixel-avatar auth login` (uses `gpt-image-2` via ChatGPT OAuth; also auto-detects existing Codex CLI credentials).

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Try Online — bot-pixel-avatar Generator (WebMCP)</title>
+  <meta
+    name="description"
+    content="Generate transparent 512x512 pixel art bot avatars directly in your browser using your Gemini (Nano Banana) or OpenAI API key. WebMCP enabled."
+  />
+  <link rel="icon" type="image/png" href="./examples/robot/developer-bot.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./examples/robot/developer-bot.png" alt="bot-pixel-avatar logo" class="pixel-img" />
+        <span>bot-pixel-avatar</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">&larr; Back to Home</a>
+        <a href="https://github.com/BrOrlandi/bot-pixel-avatar" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="gen-layout">
+      <!-- Left: Controls -->
+      <section class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+          <h1 style="font-size:1.55rem; margin:0;">Online Avatar Generator</h1>
+          <span class="pill pill-green"><span class="dot"></span>100% Client-Side</span>
+        </div>
+        <p style="color:var(--muted); margin:0 0 20px; font-size:0.92rem;">
+          Your API key stays in your browser and is sent directly to Google Gemini or OpenAI. No backend server involved.
+        </p>
+
+        <form id="generator-form">
+          <div class="row-2">
+            <div class="field">
+              <label for="provider">Provider</label>
+              <select id="provider" name="provider">
+                <option value="gemini">Gemini (Nano Banana)</option>
+                <option value="openai">OpenAI Images</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="model">Model</label>
+              <select id="model" name="model"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="api-key">
+              <span>API Key</span>
+              <a id="key-help-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer" class="hint" style="text-decoration:underline;">
+                Get API key &nearr;
+              </a>
+            </label>
+            <div style="display:flex; gap:8px;">
+              <input id="api-key" name="apiKey" type="password" placeholder="AIza..." autocomplete="off" required />
+              <button id="toggle-key" type="button" class="btn btn-secondary btn-sm">Show</button>
+            </div>
+            <label style="display:inline-flex; align-items:center; gap:8px; margin-top:8px; font-weight:400; font-size:0.82rem; color:var(--muted); cursor:pointer;">
+              <input id="remember-key" type="checkbox" />
+              Save key in this browser's localStorage
+            </label>
+          </div>
+
+          <div class="field">
+            <label>Style Mode</label>
+            <div class="segmented" role="radiogroup" aria-label="Avatar mode">
+              <button type="button" class="seg-option active" data-mode="robot">
+                <strong>Robot</strong>
+                <span>Cute robot character holding job props</span>
+              </button>
+              <button type="button" class="seg-option" data-mode="icon">
+                <strong>Icon</strong>
+                <span>Single concrete object, app-icon style</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="bot-name">Bot Name</label>
+              <input id="bot-name" name="name" type="text" placeholder="e.g. Finance Bot" />
+            </div>
+
+            <div class="field">
+              <label for="bot-details">Extra Details <span class="hint">optional</span></label>
+              <input id="bot-details" name="details" type="text" placeholder="e.g. holding a piggy bank" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bot-description">
+              <span>What does the bot do? (or custom prompt)</span>
+              <span class="hint">English works best</span>
+            </label>
+            <textarea id="bot-description" name="description" placeholder="e.g. Tracks my bills, budget and investments"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="ref-files">
+              <span>Subject Reference Image <span class="hint">optional (mascot/logo)</span></span>
+            </label>
+            <input id="ref-files" type="file" accept="image/png,image/jpeg,image/webp" multiple style="font-size:0.86rem; color:var(--muted);" />
+          </div>
+
+          <button id="generate-btn" type="submit" class="btn btn-primary" style="width:100%;">
+            Generate Pixel Avatar
+          </button>
+        </form>
+      </section>
+
+      <!-- Right: Preview + WebMCP -->
+      <section class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <h2 style="font-size:1.2rem; margin:0;">Preview (512&times;512 PNG)</h2>
+          <button id="toggle-bg" type="button" class="btn btn-secondary btn-sm">Light / Dark BG</button>
+        </div>
+
+        <div id="preview-stage" class="preview-stage">
+          <div id="preview-placeholder" class="preview-placeholder">
+            <img src="./examples/robot/finance-bot.png" alt="Example sprite" class="pixel-img" style="width:96px; height:96px; opacity:0.65; margin-bottom:10px;" />
+            <div>Your transparent pixel art sprite will appear here.</div>
+          </div>
+          <img id="preview-img" class="pixel-img" alt="Generated bot pixel avatar" style="display:none;" />
+        </div>
+
+        <div id="status-bar" class="status-bar">Ready. Choose Gemini or OpenAI, paste your key, and hit Generate.</div>
+
+        <div class="preview-actions">
+          <a id="download-btn" class="btn btn-primary btn-sm" download="bot-pixel-avatar.png" style="display:none;">
+            Download PNG
+          </a>
+          <button id="copy-prompt-btn" type="button" class="btn btn-secondary btn-sm" style="display:none;">
+            Copy Prompt
+          </button>
+        </div>
+
+        <div class="webmcp-box">
+          <h3>
+            <span>WebMCP Endpoint</span>
+            <span id="webmcp-badge" class="pill" style="font-size:0.74rem; padding:3px 9px;">Checking...</span>
+          </h3>
+          <p>
+            This page registers <code>generate_bot_avatar</code> and <code>get_avatar_generator_info</code> via
+            <code>document.modelContext</code> so WebMCP-capable AI agents can pass the user's API key and generate avatars directly.
+          </p>
+          <details>
+            <summary style="cursor:pointer; color:#cbbdff; font-weight:600;">View tool schema &amp; example</summary>
+            <pre><code id="webmcp-schema"></code></pre>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      MIT License &bull; <a href="./index.html">Landing Page</a> &bull;
+      <a href="https://github.com/BrOrlandi/bot-pixel-avatar" target="_blank" rel="noreferrer">GitHub Repository</a>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
