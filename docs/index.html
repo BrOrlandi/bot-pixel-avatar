@@ -6,10 +6,10 @@
   <title>bot-pixel-avatar — Pixel Art Avatars for Any Bot or AI Agent</title>
   <meta
     name="description"
-    content="Generate consistent, transparent 512x512 pixel art avatars in icon or robot mode for any bot or AI agent. Works with ChatGPT OAuth, Gemini (Nano Banana), and OpenAI."
+    content="Generate consistent, transparent 512x512 PNG and animated GIF avatars in icon or robot mode for any bot or AI agent. Works with ChatGPT OAuth, Gemini (Nano Banana), and OpenAI."
   />
   <meta property="og:title" content="bot-pixel-avatar — Pixel Art Avatars for Any Bot or AI Agent" />
-  <meta property="og:description" content="Consistent 512x512 transparent pixel art avatars in icon or robot mode for any bot or AI agent." />
+  <meta property="og:description" content="Consistent 512x512 transparent PNG and animated GIF avatars in icon or robot mode for any bot or AI agent." />
   <meta property="og:image" content="https://bot-pixel-avatar.vercel.app/banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://bot-pixel-avatar.vercel.app/banner.png" />
@@ -62,14 +62,12 @@
             aria-hidden="true"
             class="mascot mascot-float-r pixel-img"
           />
-          <img
-            src="./examples/robot/developer-bot.png"
-            alt=""
-            aria-hidden="true"
-            class="mascot mascot-left pixel-img"
-          />
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="./examples/robot/developer-bot.png" />
+            <img src="./developer.gif" alt="" class="mascot mascot-left pixel-img" />
+          </picture>
           <div class="logo-plaque">
-            <span class="logo-plaque-tag">512&times;512 Transparent Pixel Sprites</span>
+            <span class="logo-plaque-tag">Transparent PNG + Animated GIF</span>
             <h1 class="logo-plaque-title">BOT PIXEL AVATAR</h1>
           </div>
           <img
@@ -85,6 +83,9 @@
           One cohesive game-sprite style across your entire fleet of bots. Choose <strong>icon</strong>
           (a clean object, app-icon style) or <strong>robot</strong> (a cute pixel-art character holding the tools of its job).
         </p>
+
+        <p class="lead">Add <code>--gif</code> for a gentle float, or animate an existing PNG locally
+          with <code>bot-pixel-avatar animate avatar.png</code>.</p>
 
         <div class="install-bar">
           <code id="install-cmd">uv tool install git+https://github.com/BrOrlandi/bot-pixel-avatar</code>
@@ -148,7 +149,7 @@
             <pre><code>bot-pixel-avatar auth login
 bot-pixel-avatar generate \
   --name "Finance Bot" \
-  --mode robot -o avatar.png</code></pre>
+  --mode robot --gif -o avatar.gif</code></pre>
           </div>
 
           <div class="card">

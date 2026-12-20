@@ -13,7 +13,7 @@ from typing import Optional
 
 from PIL import Image
 
-from . import __version__, auth, pixel, providers, style_reference_paths
+from . import __version__, animation, auth, pixel, providers, style_reference_paths
 
 
 def _slugify(text: str) -> str:
@@ -24,6 +24,19 @@ def _slugify(text: str) -> str:
 def _default_output_path(name: str, subject: str, mode: str) -> Path:
     stem = _slugify(name or subject or "bot-avatar")
     return Path.cwd() / f"{stem}-{mode}.png"
+
+
+def _cmd_animate(args: argparse.Namespace) -> int:
+    source = Path(args.input).expanduser()
+    path = Path(args.output).expanduser() if args.output else source.with_suffix(".gif")
+    if path.suffix.lower() != ".gif" or source.resolve() == path.resolve():
+        raise ValueError("Choose a separate .gif output file.")
+    with Image.open(source, formats=["PNG"]) as sprite:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        animation.save_gif(sprite, path, args.eyes)
+    result = {"success": True, "output": str(path.resolve())}
+    print(json.dumps(result) if args.json else f"Saved animation to {path}")
+    return 0
 
 
 def _cmd_generate(args: argparse.Namespace) -> int:
@@ -65,6 +78,10 @@ def _cmd_generate(args: argparse.Namespace) -> int:
 
     out_mode = effective_mode or env_default_mode
     output_path = Path(args.output).expanduser() if args.output else _default_output_path(name, subject, out_mode)
+    if args.gif and not args.output:
+        output_path = output_path.with_suffix(".gif")
+    if args.gif and output_path.suffix.lower() != ".gif":
+        raise ValueError("Use a .gif output with --gif.")
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     custom = bool(details or subject or effective_mode or args.ref)
@@ -129,7 +146,10 @@ def _cmd_generate(args: argparse.Namespace) -> int:
         sprite = pixel.postprocess_sprite(res.image, size=args.size, holes=holes)
         used_provider, used_model = res.provider, res.model
 
-    sprite.save(output_path, "PNG")
+    if output_path.suffix.lower() == ".gif":
+        animation.save_gif(sprite, output_path)
+    else:
+        sprite.save(output_path, "PNG")
     result = {
         "success": True,
         "output": str(output_path.resolve()),
@@ -212,8 +232,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub = parser.add_subparsers(dest="command", required=True)
 
+    animate = sub.add_parser("animate", help="Animate an existing PNG locally")
+    animate.add_argument("input", help="Source PNG")
+    animate.add_argument("-o", "--output", help="Destination GIF (defaults to input stem + .gif)")
+    animate.add_argument("--eyes", default="", help="Blink and glance: x,y,w,h:x,y,w,h on a plain visor")
+    animate.add_argument("--json", action="store_true")
+    animate.set_defaults(func=_cmd_animate)
+
     # --- generate ---
-    gen = sub.add_parser("generate", aliases=["gen"], help="Generate a pixel art avatar PNG")
+    gen = sub.add_parser("generate", aliases=["gen"], help="Generate a pixel art avatar PNG or GIF")
     gen.add_argument("--name", "-n", default="", help="Bot or agent name (e.g. 'Finance Bot')")
     gen.add_argument("--description", "-d", default="", help="What the bot does (e.g. 'Tracks bills and budget')")
     gen.add_argument(
@@ -227,7 +254,8 @@ def build_parser() -> argparse.ArgumentParser:
     gen.add_argument("--ref", action="append", default=[], help="Extra subject reference image path (repeatable)")
     gen.add_argument("--catalog", default="", help="Optional path to a JSON catalog with per-bot entries")
     gen.add_argument("--entry", default="", help="Catalog key/name to look up (defaults to --name)")
-    gen.add_argument("--output", "-o", default="", help="Output PNG path (defaults to ./<slug>-<mode>.png)")
+    gen.add_argument("--gif", action="store_true", help="Generate a gently floating GIF")
+    gen.add_argument("--output", "-o", default="", help="Output PNG or GIF path (defaults to ./<slug>-<mode>.png)")
     gen.add_argument("--size", type=int, default=pixel.SIDE, help=f"Output square size in pixels (default: {pixel.SIDE})")
     gen.add_argument(
         "--provider", "-p",
@@ -274,7 +302,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     args = parser.parse_args(argv)
     try:
         return args.func(args)
-    except (auth.AuthError, providers.ProviderError, FileNotFoundError, ValueError) as exc:
+    except (auth.AuthError, providers.ProviderError, OSError, ValueError) as exc:
         if getattr(args, "json", False):
             print(json.dumps({"success": False, "error": str(exc)}, indent=2))
         else:

@@ -38,3 +38,10 @@ Generate transparent `512×512` pixel art avatars in a consistent game-sprite st
 
 4. **Review with the user:**
    Show or link the generated PNG and offer to iterate on `--mode`, `--details`, or `--subject` if they want adjustments.
+
+## Optional GIF export
+
+Use `generate --gif` for a floating loop. For a preview-first workflow, generate
+the PNG, show it, then run `bot-pixel-avatar animate avatar.png -o avatar.gif --json`
+locally after approval. For blinking on a plain visor, measure two eye rectangles
+as described in the README and pass `--eyes x,y,w,h:x,y,w,h`.

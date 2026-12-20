@@ -567,3 +567,7 @@ pre code {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot { animation: none; }
+}
