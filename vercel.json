@@ -1,0 +1,4 @@
+{
+  "buildCommand": "mkdir -p _site/examples && cp -r docs/* _site/ && cp -r examples/examples.json examples/icon examples/robot _site/examples/",
+  "outputDirectory": "_site"
+}

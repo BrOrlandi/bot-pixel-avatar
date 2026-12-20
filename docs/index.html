@@ -6,45 +6,88 @@
   <title>bot-pixel-avatar — Pixel Art Avatars for Any Bot or AI Agent</title>
   <meta
     name="description"
-    content="Generate consistent, transparent 512x512 pixel art avatars in icon or robot mode for any bot or AI agent. CLI, AI Agent Skill, and 100% client-side online generator with WebMCP."
+    content="Generate consistent, transparent 512x512 pixel art avatars in icon or robot mode for any bot or AI agent. Works with ChatGPT OAuth, Gemini (Nano Banana), and OpenAI."
   />
   <link rel="icon" type="image/png" href="./examples/robot/developer-bot.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="nav">
     <div class="container nav-inner">
-      <a href="./index.html" class="brand">
-        <img src="./examples/robot/developer-bot.png" alt="bot-pixel-avatar logo" class="pixel-img" />
+      <a href="#top" class="brand">
+        <span class="brand-icon">
+          <img src="./examples/robot/developer-bot.png" alt="bot-pixel-avatar mascot" class="pixel-img" />
+        </span>
         <span>bot-pixel-avatar</span>
       </a>
       <nav class="nav-links">
         <a href="#gallery">Gallery</a>
-        <a href="#ways">CLI &amp; Agents</a>
-        <a href="https://github.com/BrOrlandi/bot-pixel-avatar" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="./try.html" class="btn btn-primary btn-sm">Try Now &rarr;</a>
+        <a href="#install">CLI &amp; Auth</a>
+        <a href="#agents">AI Agents</a>
+        <a href="https://github.com/BrOrlandi/bot-pixel-avatar" target="_blank" rel="noreferrer" class="btn btn-primary btn-sm">
+          GitHub &nearr;
+        </a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="top">
     <section class="hero">
       <div class="container">
-        <div class="pill pill-green">
-          <span class="dot"></span>
-          100% Client-Side Generator &bull; CLI &bull; WebMCP Ready
+        <!-- Custom Pixel Logo held & framed by robot avatars -->
+        <div class="logo-stage" aria-label="bot-pixel-avatar logo">
+          <img
+            src="./examples/robot/music-dj.png"
+            alt=""
+            aria-hidden="true"
+            class="mascot mascot-top pixel-img"
+          />
+          <img
+            src="./examples/icon/finance-bot.png"
+            alt=""
+            aria-hidden="true"
+            class="mascot mascot-float-l pixel-img"
+          />
+          <img
+            src="./examples/icon/travel-planner.png"
+            alt=""
+            aria-hidden="true"
+            class="mascot mascot-float-r pixel-img"
+          />
+          <img
+            src="./examples/robot/developer-bot.png"
+            alt=""
+            aria-hidden="true"
+            class="mascot mascot-left pixel-img"
+          />
+          <div class="logo-plaque">
+            <span class="logo-plaque-tag">512&times;512 Transparent Pixel Sprites</span>
+            <h1 class="logo-plaque-title">BOT PIXEL AVATAR</h1>
+          </div>
+          <img
+            src="./examples/robot/smart-home-bot.png"
+            alt=""
+            aria-hidden="true"
+            class="mascot mascot-right pixel-img"
+          />
         </div>
-        <h1>
-          Consistent <span class="gradient-text">pixel art avatars</span> for every bot &amp; AI agent
-        </h1>
+
+        <h2 class="subtitle">Consistent pixel art avatars for every bot &amp; AI agent</h2>
         <p class="lead">
-          One cohesive game-sprite style across your entire fleet of bots. Pick <strong>icon</strong>
-          (a clean object, app-icon style) or <strong>robot</strong> (a cute pixel-art character holding the tools of its job) —
-          delivered as crisp 512&times;512 transparent PNGs.
+          One cohesive game-sprite style across your entire fleet of bots. Choose <strong>icon</strong>
+          (a clean object, app-icon style) or <strong>robot</strong> (a cute pixel-art character holding the tools of its job).
         </p>
+
+        <div class="install-bar">
+          <code id="install-cmd">uv tool install git+https://github.com/BrOrlandi/bot-pixel-avatar</code>
+          <button id="copy-install" type="button" class="btn btn-secondary btn-sm">Copy</button>
+        </div>
+
         <div class="hero-actions">
-          <a href="./try.html" class="btn btn-primary">Try Now Online &rarr;</a>
-          <a href="#ways" class="btn btn-secondary">Install CLI / Agent Skill</a>
+          <a href="#gallery" class="btn btn-primary">Explore Gallery</a>
           <a href="https://github.com/BrOrlandi/bot-pixel-avatar" target="_blank" rel="noreferrer" class="btn btn-secondary">
             View on GitHub
           </a>
@@ -65,12 +108,15 @@
         <div class="section-head">
           <div>
             <h2>Two modes, one shared style</h2>
-            <p>Every avatar below was generated from only the bot's name and one-line description.</p>
+            <p>Every sprite below was generated from only the bot's name and a one-line description.</p>
           </div>
-          <div class="tabs" role="tablist" aria-label="Gallery view filter">
-            <button class="tab-btn active" data-filter="both" type="button">Both</button>
-            <button class="tab-btn" data-filter="icon" type="button">Icon</button>
-            <button class="tab-btn" data-filter="robot" type="button">Robot</button>
+          <div class="gallery-controls">
+            <div class="tabs" role="tablist" aria-label="Gallery mode filter">
+              <button class="tab-btn active" data-filter="both" type="button">Both</button>
+              <button class="tab-btn" data-filter="icon" type="button">Icon</button>
+              <button class="tab-btn" data-filter="robot" type="button">Robot</button>
+            </div>
+            <button id="toggle-theme-bg" type="button" class="btn btn-secondary btn-sm">Light / Dark BG</button>
           </div>
         </div>
 
@@ -78,47 +124,50 @@
       </div>
     </section>
 
-    <section id="ways" class="section">
+    <section id="install" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Use it from the browser, terminal, or any AI agent</h2>
-            <p>Bring your own ChatGPT subscription (CLI), Gemini (Nano Banana), or OpenAI API key.</p>
+            <h2>Simple CLI, bring your own subscription or API key</h2>
+            <p>Works with your ChatGPT subscription (no API key), Gemini Nano Banana, or OpenAI Images API.</p>
           </div>
         </div>
 
         <div class="cards-3">
           <div class="card">
-            <h3>1. Online Generator (100% Front-End)</h3>
+            <img src="./examples/robot/finance-bot.png" alt="ChatGPT OAuth" class="card-icon pixel-img" />
+            <h3>ChatGPT Subscription</h3>
             <p>
-              No install, no backend. Pick <strong>Gemini (Nano Banana)</strong> or <strong>OpenAI</strong>,
-              paste your API key, and generate transparent sprites directly in your browser. Your key never leaves your browser.
+              Sign in once via OAuth (<code>gpt-image-2</code>) — no separate API key required. Also auto-detects existing Codex CLI credentials.
             </p>
-            <a href="./try.html" class="btn btn-primary btn-sm">Open Online Generator &rarr;</a>
+            <pre><code>bot-pixel-avatar auth login
+bot-pixel-avatar generate \
+  --name "Finance Bot" \
+  --mode robot -o avatar.png</code></pre>
           </div>
 
           <div class="card">
-            <h3>2. CLI + ChatGPT Subscription</h3>
+            <img src="./examples/robot/plant-care-bot.png" alt="Gemini Nano Banana" class="card-icon pixel-img" />
+            <h3>Gemini (Nano Banana) &amp; OpenAI</h3>
             <p>
-              Install once with <code>uv</code> or <code>pipx</code>. Sign in with your ChatGPT subscription (no API key needed),
-              or use <code>GEMINI_API_KEY</code> / <code>OPENAI_API_KEY</code>.
+              Prefer an API key? Use <code>GEMINI_API_KEY</code> (<code>gemini-2.5-flash-image</code>) or <code>OPENAI_API_KEY</code> (<code>gpt-image-1</code>).
             </p>
-            <pre><code>uv tool install git+https://github.com/BrOrlandi/bot-pixel-avatar
-bot-pixel-avatar auth login
-bot-pixel-avatar generate --name "Finance Bot" --mode robot -o avatar.png</code></pre>
+            <pre><code>export GEMINI_API_KEY="AIza..."
+bot-pixel-avatar generate \
+  --name "Plant Bot" \
+  --mode icon --provider gemini</code></pre>
           </div>
 
-          <div class="card">
-            <h3>3. AI Agents &amp; WebMCP</h3>
+          <div class="card" id="agents">
+            <img src="./examples/robot/study-buddy.png" alt="AI Agents Ready" class="card-icon pixel-img" />
+            <h3>Built for Any AI Agent</h3>
             <p>
-              Point any coding agent at the repo (<code>AGENTS.md</code> &amp; <code>SKILL.md</code>) — or connect a
-              <strong>WebMCP</strong> browser agent to <code>try.html</code> to invoke <code>generate_bot_avatar</code> directly.
+              Ships with <code>AGENTS.md</code> and <code>SKILL.md</code>. Point Claude Code, Codex, Cursor, or Antigravity at the repo and it will ask if you want a <strong>robot</strong> or <strong>icon</strong> and generate it for you.
             </p>
-            <pre><code>// WebMCP tool exposed on try.html:
-document.modelContext.executeTool("generate_bot_avatar", {
-  provider: "gemini", apiKey: "...",
-  mode: "robot", name: "Finance Bot"
-})</code></pre>
+            <pre><code>bot-pixel-avatar generate \
+  --name "Dev Bot" \
+  --description "Reviews PRs" \
+  --mode robot --json</code></pre>
           </div>
         </div>
       </div>
@@ -128,7 +177,6 @@ document.modelContext.executeTool("generate_bot_avatar", {
   <footer class="footer">
     <div class="container">
       MIT License &bull; Built by <a href="https://github.com/BrOrlandi" target="_blank" rel="noreferrer">Bruno Orlandi</a>
-      &bull; <a href="./try.html">Try Online Generator</a>
       &bull; <a href="https://github.com/BrOrlandi/bot-pixel-avatar" target="_blank" rel="noreferrer">GitHub Repository</a>
     </div>
   </footer>
@@ -136,8 +184,22 @@ document.modelContext.executeTool("generate_bot_avatar", {
   <script type="module">
     const grid = document.getElementById("gallery-grid");
     const buttons = document.querySelectorAll(".tab-btn");
+    const toggleBgBtn = document.getElementById("toggle-theme-bg");
+    const copyBtn = document.getElementById("copy-install");
+    const installCmd = document.getElementById("install-cmd");
+
     let currentFilter = "both";
     let items = {};
+
+    copyBtn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(installCmd.textContent.trim());
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
+    });
+
+    toggleBgBtn.addEventListener("click", () => {
+      grid.classList.toggle("light-preview");
+    });
 
     function render() {
       grid.innerHTML = "";

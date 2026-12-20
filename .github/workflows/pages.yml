@@ -26,10 +26,9 @@ jobs:
 
       - name: Assemble static site
         run: |
-          mkdir -p _site/style-refs _site/examples
+          mkdir -p _site/examples
           cp -r docs/* _site/
           cp -r examples/examples.json examples/icon examples/robot _site/examples/
-          cp src/bot_pixel_avatar/assets/style/*.png _site/style-refs/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
