@@ -1,3 +1,5 @@
+![bot-pixel-avatar](docs/banner.png)
+
 # bot-pixel-avatar
 
 A standalone CLI tool and AI-agent skill that generates **consistent, transparent pixel art avatars** for any bot, AI agent, or project — all drawn in one cohesive game-sprite style.
