@@ -125,6 +125,7 @@ def _cmd_generate(args: argparse.Namespace) -> int:
             style_refs + extra_refs,
             provider=args.provider,
             model=args.model,
+            chat_model=args.chat_model,
         )
         sprite = pixel.postprocess_sprite(res.image, size=args.size, holes=holes)
         used_provider, used_model = res.provider, res.model
@@ -236,6 +237,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Image backend: auto, chatgpt (ChatGPT OAuth), gemini (Nano Banana), or openai (API key)",
     )
     gen.add_argument("--model", default="", help="Override the provider's default image model")
+    gen.add_argument(
+        "--chat-model",
+        default="",
+        help="ChatGPT provider only: chat model that calls the image tool "
+             f"(default: {providers.CODEX_DEFAULT_WRAPPER_MODEL})",
+    )
     gen.add_argument("--dry-run", action="store_true", help="Print the resolved prompt and references without calling any API")
     gen.add_argument("--json", action="store_true", help="Print machine-readable JSON output")
     gen.set_defaults(func=_cmd_generate)
