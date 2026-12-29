@@ -25,7 +25,7 @@ from . import auth
 PROVIDERS = ("chatgpt", "openai", "gemini")
 
 CODEX_RESPONSES_URL = "https://chatgpt.com/backend-api/codex/responses"
-CODEX_DEFAULT_WRAPPER_MODEL = "gpt-5.4"
+CODEX_DEFAULT_WRAPPER_MODEL = "gpt-6.2-sol"
 CODEX_DEFAULT_IMAGE_MODEL = "gpt-image-2"
 
 OPENAI_EDITS_URL = "https://api.openai.com/v1/images/edits"
@@ -135,12 +135,13 @@ def generate_chatgpt(
     reference_images: list[Path],
     *,
     model: Optional[str] = None,
+    chat_model: Optional[str] = None,
     timeout: float = 180.0,
 ) -> GenerationResult:
     """Generate an image via ChatGPT OAuth (Codex Responses API + image_generation tool)."""
     creds = auth.get_valid_chatgpt_credentials()
     image_model = model or os.environ.get("BOT_PIXEL_AVATAR_MODEL") or CODEX_DEFAULT_IMAGE_MODEL
-    wrapper_model = os.environ.get("BOT_PIXEL_AVATAR_CODEX_MODEL") or CODEX_DEFAULT_WRAPPER_MODEL
+    wrapper_model = chat_model or os.environ.get("BOT_PIXEL_AVATAR_CODEX_MODEL") or CODEX_DEFAULT_WRAPPER_MODEL
 
     content: list[dict] = [
         {"type": "input_image", "image_url": _file_to_data_url(p)}
@@ -314,11 +315,12 @@ def generate_image(
     *,
     provider: Optional[str] = None,
     model: Optional[str] = None,
+    chat_model: Optional[str] = None,
 ) -> GenerationResult:
     """Dispatch image generation to the selected (or auto-detected) provider."""
     chosen = resolve_provider(provider)
     if chosen == "chatgpt":
-        return generate_chatgpt(prompt, reference_images, model=model)
+        return generate_chatgpt(prompt, reference_images, model=model, chat_model=chat_model)
     if chosen == "openai":
         return generate_openai(prompt, reference_images, model=model)
     if chosen == "gemini":

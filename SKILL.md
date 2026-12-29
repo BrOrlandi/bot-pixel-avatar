@@ -32,7 +32,8 @@ Generate transparent `512×512` pixel art avatars in a consistent game-sprite st
    - `--details "<extra visual direction>"` — appends extra instructions (e.g., `"wearing glasses, holding a piggy bank"`).
    - `--ref <path>` — attach one or more reference images (mascot, logo, photo) to redraw in pixel art.
    - `--provider auto|chatgpt|gemini|openai` — force a specific backend.
-   - `--model <model-id>` — override the default model.
+   - `--model <model-id>` — override the default image model.
+   - `--chat-model <model-id>` — ChatGPT provider only: override the chat model that calls the image tool (default `gpt-6.2-sol`).
    - `--size <px>` — square output size (default `512`).
    - `--dry-run` — inspect the resolved prompt without calling an API.
 

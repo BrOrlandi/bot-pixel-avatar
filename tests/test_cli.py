@@ -83,7 +83,7 @@ def test_generate_end_to_end_with_mock_provider(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(
         providers,
         "generate_image",
-        lambda prompt, refs, provider=None, model=None: providers.GenerationResult(
+        lambda prompt, refs, provider=None, model=None, chat_model=None: providers.GenerationResult(
             image=fake_raw, provider="gemini", model="gemini-2.5-flash-image"
         ),
     )

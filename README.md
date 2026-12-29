@@ -138,6 +138,9 @@ bot-pixel-avatar generate \
 bot-pixel-avatar generate --name "Dev Bot" --mode robot --provider gemini -o dev.png
 bot-pixel-avatar generate --name "Dev Bot" --mode robot --provider openai --model gpt-image-1.5 -o dev.png
 
+# ChatGPT subscription: pick the chat model that calls the image tool (default: gpt-6.2-sol)
+bot-pixel-avatar generate --name "Dev Bot" --mode icon --provider chatgpt --chat-model gpt-6.1-sol -o dev.png
+
 # Machine-readable JSON output (great for AI agents and scripts)
 bot-pixel-avatar generate --name "Dev Bot" --mode icon -o dev.png --json
 
@@ -198,6 +201,7 @@ bot-pixel-avatar generate --catalog ./catalog.json --entry finance -o finance.pn
 |---|---|
 | `BOT_PIXEL_AVATAR_PROVIDER` | Default provider (`auto`, `chatgpt`, `gemini`, `openai`) |
 | `BOT_PIXEL_AVATAR_MODEL` | Override default image model for the chosen provider |
+| `BOT_PIXEL_AVATAR_CODEX_MODEL` | ChatGPT provider only: chat model that calls the image tool (default `gpt-6.2-sol`; `--chat-model` wins) |
 | `BOT_PIXEL_AVATAR_MODE` | Default mode when `--mode` is omitted (`icon` or `robot`) |
 | `BOT_PIXEL_AVATAR_CONFIG_DIR` | Custom config/auth directory (default: `~/.config/bot-pixel-avatar`) |
 | `GEMINI_API_KEY` / `GOOGLE_API_KEY` | API key for the `gemini` (Nano Banana) provider |
