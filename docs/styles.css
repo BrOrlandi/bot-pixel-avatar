@@ -163,6 +163,10 @@ a {
   font-size: 0.86rem;
 }
 
+.btn-icon {
+  border-radius: 5px;
+}
+
 /* Hero & Mascot Logo Stage */
 .hero {
   padding: 64px 0 42px;
